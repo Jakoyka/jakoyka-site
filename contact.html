@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.webp">
+<title>Contact · Jakoyka</title>
+<meta name="description" content="Get in touch with Jakoyka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <header class="me reveal" style="--i:0">
+    <img class="pfp" src="assets/pfp.webp" alt="Jakoyka's avatar" width="150" height="150">
+    <div>
+      <h1 class="display">Jakoyka</h1>
+      <p id="tagline" class="tagline">You are so goddamn pathetic.</p>
+    </div>
+  </header>
+  <div class="accent" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="content">
+    <h2 class="display reveal" style="--i:2">Contact</h2>
+    <p class="reveal" style="--i:3">Fill it in, hit Send, and it ends up in my inbox. I answer by email, to whatever address you typed, so make sure it’s right. Typo in it? Then your message arrives and I can’t answer it, and that one’s not my fault. Replies take some time, because I’m a person with a life, allegedly.</p>
+
+    <form id="form" class="fields reveal" style="--i:4" novalidate>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="name@domain.com" autocomplete="email" required>
+      </div>
+      <div>
+        <span class="lbl" id="reason-lbl">Reason</span>
+        <div class="sel">
+          <button class="sel-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="reason-lbl">
+            <span id="reason-label">Feedback &amp; General Contact</span>
+            <svg viewBox="0 0 23 24" width="23" height="24" aria-hidden="true"><path d="M3 8l8.5 8L20 8" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sel-list" role="listbox" aria-labelledby="reason-lbl">
+            <svg viewBox="0 0 23 24" width="23" height="24" aria-hidden="true"><path d="M3 8l8.5 8L20 8" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div role="option" tabindex="0" aria-selected="true">Feedback &amp; General Contact</div>
+            <div role="option" tabindex="0">Product &amp; Customer Inquiries</div>
+            <div role="option" tabindex="0">Content Collaboration</div>
+            <div role="option" tabindex="0">Brand Sponsorship</div>
+          </div>
+          <input type="hidden" id="reason" name="reason" value="Feedback &amp; General Contact">
+        </div>
+      </div>
+      <div class="full">
+        <label for="text">Text</label>
+        <div class="ta">
+          <textarea id="text" name="text" placeholder="Free your feelings..." maxlength="1000" required></textarea>
+        </div>
+      </div>
+      <!-- spam honeypot (QList): hidden from people, bots tick it and get dropped -->
+      <input type="checkbox" name="jg_botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="full send-row">
+        <p id="status" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="photo" id="char" aria-hidden="true">
+    <div class="rig">
+      <img class="c-base" src="assets/photo.webp" alt="" width="350" height="350">
+    </div>
+  </div>
+  <nav class="crumbs" aria-label="Pages"><a href="index.html">Main Page</a> / <span aria-current="page">Contact Page</span></nav>
+</main>
+<script src="stars.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
