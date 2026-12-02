@@ -161,6 +161,10 @@ dialog[open]{animation:pop .18s ease-out}
   background:linear-gradient(var(--r1),var(--r1)) 0 100%/0 4px no-repeat;
   transition:background-size .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}
 .project h3 a:hover,.project h3 a:focus-visible{background-size:100% 4px;transform:translateX(8px)}
+/* The link slides 8px right, which uncovers the 8px strip under the cursor at its left edge and ends the hover (flicker loop).
+   While hovered, this invisible bridge fills that strip so the hover target never lets go of the cursor. */
+.project h3 a{position:relative}
+.project h3 a:hover::before{content:"";position:absolute;top:0;bottom:0;left:-8px;width:8px}
 
 /* ---- project photo strip ---- */
 .gallery{
@@ -223,4 +227,5 @@ body:has(#lightbox[open]){overflow:hidden;}
 }
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
