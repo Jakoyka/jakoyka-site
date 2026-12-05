@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.webp">
+<title>Privacy · Jakoyka</title>
+<meta name="description" content="What happens to the email and message you send through the contact form on jakoyka.com.">
+<link rel="canonical" href="https://jakoyka.com/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jakoyka">
+<meta property="og:title" content="Privacy · Jakoyka">
+<meta property="og:description" content="What happens to the email and message you send through the contact form on jakoyka.com.">
+<meta property="og:url" content="https://jakoyka.com/privacy">
+<meta property="og:image" content="https://jakoyka.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/bbh-sans-bartle-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/averia-serif-libre-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card compact">
+  <header class="me reveal" style="--i:0">
+    <img class="pfp" src="assets/pfp.webp" alt="Jakoyka's avatar" width="150" height="150">
+    <div>
+      <h1 class="display">Jakoyka</h1>
+      <p id="tagline" class="tagline">You are so goddamn pathetic.</p>
+    </div>
+  </header>
+  <div class="accent" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="content policy">
+    <h2 class="display reveal" style="--i:2">Privacy</h2>
+    <p class="reveal" style="--i:3">Short version: I collect what you type into the contact form, I use it to answer you, and that’s it. No accounts, no ads, no selling anything to anyone.</p>
+
+    <div class="reveal" style="--i:4">
+      <h3>What I collect</h3>
+      <p>When you send a message, I receive three things: your email address, the reason you picked, and your message. This site doesn’t set cookies and doesn’t use analytics or advertising trackers.</p>
+    </div>
+
+    <div class="reveal" style="--i:5">
+      <h3>What I use it for</h3>
+      <p>Reading your message and replying to it. A hidden field on the form also helps filter out spam bots.</p>
+    </div>
+
+    <div class="reveal" style="--i:6">
+      <h3>Who else handles it</h3>
+      <ul>
+        <li><strong>QList</strong> is the form service. It receives your submission and forwards it to my inbox, and it has its own privacy policy for what it keeps.</li>
+        <li><strong>My email provider</strong> stores the message in my inbox like any other email.</li>
+        <li><strong>Cloudflare</strong> hosts this site. Like any host, it processes visitors’ IP addresses and request logs to deliver pages.</li>
+      </ul>
+      <p>I don’t share your message or email with anyone else. Just trust me.</p>
+    </div>
+
+    <div class="reveal" style="--i:7">
+      <h3>How long I keep it</h3>
+      <p>As long as I need it to answer you. After that it may stay in my inbox as part of the email thread.</p>
+    </div>
+
+    <div class="reveal" style="--i:8">
+      <h3>Deleting it</h3>
+      <p>Want your message deleted, or want to know what I have from you? Email <a href="mailto:personal@jakoyka.com" data-copy>personal@jakoyka.com</a> from the address you used. I’m one person with a student schedule, so give me a few days.</p>
+    </div>
+
+    <p class="updated reveal" style="--i:9">Last updated: December 6, 2026</p>
+  </div>
+
+  <div class="photo" id="char" aria-hidden="true">
+    <div class="rig">
+      <img class="c-base" src="assets/photo.webp" alt="" width="350" height="350">
+    </div>
+  </div>
+  <nav class="crumbs" aria-label="Pages"><a href="index.html">Main</a> / <a href="contact.html">Contact</a> / <span aria-current="page">Privacy</span></nav>
+</main>
+<dialog id="confirm" aria-labelledby="c-title">
+  <div class="box">
+    <div class="accent" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 id="c-title">You Sure?</h2>
+    <p id="c-text"></p>
+    <div class="btns">
+      <button class="btn" id="c-yes" type="button">Hell Yeah</button>
+      <button class="btn" id="c-no" type="button">Nahhh</button>
+    </div>
+  </div>
+</dialog>
+<script src="stars.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

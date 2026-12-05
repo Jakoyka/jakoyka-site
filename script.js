@@ -1,4 +1,3 @@
-// Paste your QList Form ID below (from app.qlist.io). Empty = Send opens the visitor's mail app instead.
 const CONFIG = {
   email: 'personal@jakoyka.com',
   formEndpoint: 'https://api.qlist.io/api/formsubmit',
