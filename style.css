@@ -47,7 +47,7 @@ section:has(.socials) .display{margin-bottom:20px}
 .photo{position:absolute;right:0;bottom:0;width:350px;height:350px;pointer-events:none}   /* square render, feet touch the bottom edge of the card */
 .crumbs{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:24px}
 .crumbs [aria-current]{cursor:default}
-.status {font: 20px / 1.2 var(--serif);opacity: 0.7;}
+.status {font: 20px / 1.2 var(--serif);color:#555;}
 
 /* contact form */
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:30px}
