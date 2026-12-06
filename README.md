@@ -21,8 +21,9 @@ A small, hand-written personal site. Plain HTML, CSS and JavaScript, no framewor
 
 ## Pages
 
-- **Main Page:** who I am and what I'm working on
-- **Contact Page:** a contact form, which is the best way to reach me
+- **Main:** who I am and what I'm working on
+- **Contact:** a contact form, which is the best way to reach me
+- **Privacy:** for you to know how I handle your data
 
 ## Run it locally
 
