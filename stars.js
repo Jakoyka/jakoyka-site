@@ -311,8 +311,8 @@ Now scroll-aware: stars move with page scroll.
   addEventListener('pointermove', e => {
     if (mq.matches) return;
 
-    tx = -((e.clientX / W) - 0.5) * 2;
-    ty = -((e.clientY / H) - 0.5) * 2;
+    tx = -((e.clientX / W) - 0.5) * 7;
+    ty = -((e.clientY / H) - 0.5) * 7;
   }, { passive: true });
 
   let scrollQueued = false;
