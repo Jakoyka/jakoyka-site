@@ -2,6 +2,11 @@
 Now scroll-aware: stars move with page scroll.
 */
 (() => {
+  /* Always open at the top: don't let the browser restore a previous scroll offset on reload/reopen/back */
+  history.scrollRestoration = 'manual';
+  scrollTo({ top: 0, behavior: 'instant' });
+  addEventListener('pageshow', () => scrollTo({ top: 0, behavior: 'instant' }));
+
   /* ---------- tweak me ---------- */
   const DENSITY = 1 / 1;          // stars per px²
   const MAX_STARS = 2000;
@@ -306,7 +311,12 @@ Now scroll-aware: stars move with page scroll.
     }
   }
 
-  addEventListener('resize', resize);
+  let resizeTimer = 0;
+  addEventListener('resize', () => {
+    if (resizeTimer) return;
+    resize();
+    resizeTimer = setTimeout(() => { resizeTimer = 0; resize(); }, 150);
+  });
 
   addEventListener('pointermove', e => {
     if (mq.matches) return;

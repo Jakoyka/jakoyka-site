@@ -1,5 +1,6 @@
 README.md
 wrangler.jsonc
 .assetsignore
+.gitignore
 preview.png
 .git

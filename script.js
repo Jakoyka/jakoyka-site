@@ -29,13 +29,13 @@ if (dlg) {
           () => window.open(a.dataset.go, '_blank', 'noopener'));
     } else {
       ask('Email will be copied to clipboard:\n' + CONFIG.email,
-          () => navigator.clipboard.writeText(CONFIG.email).catch(() => {}), 'Copied!');
+          () => navigator.clipboard.writeText(CONFIG.email).then(() => true, () => false), 'Copied!');
     }
   });
 
   yes.onclick = async () => {
-    await action();
-    if (doneLabel) { yes.textContent = doneLabel; setTimeout(() => dlg.close(), 800); }
+    const ok = await action();
+    if (doneLabel) { yes.textContent = ok === false ? 'Copy failed' : doneLabel; setTimeout(() => dlg.close(), 800); }
     else dlg.close();
   };
   no.onclick = () => dlg.close();
@@ -50,7 +50,18 @@ if (form) {
   const first = opts[0].textContent;
   const toggle = open => { sel.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); if (open) opts.find(o => o.getAttribute('aria-selected') === 'true').focus(); };
 
-  btn.onclick = () => toggle(true);
+  let suppressBtnClick = false;
+  btn.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !sel.classList.contains('open')) return;
+    e.preventDefault(); toggle(false); btn.focus(); suppressBtnClick = true;
+  });
+  btn.addEventListener('pointerup', () => { if (suppressBtnClick) setTimeout(() => { suppressBtnClick = false; }, 350); });
+  btn.addEventListener('pointercancel', () => { suppressBtnClick = false; });
+  btn.onclick = () => {
+    if (suppressBtnClick) { suppressBtnClick = false; return; }
+    const open = !sel.classList.contains('open'); toggle(open); if (!open) btn.focus();
+  };
+  btn.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); toggle(true); } };
   opts.forEach(o => {
     const pick = () => {
       val.value = lbl.textContent = o.textContent;
@@ -58,10 +69,16 @@ if (form) {
       toggle(false); btn.focus();
     };
     o.onclick = pick;
-    o.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
+    o.addEventListener('pointerup', e => { if (e.pointerType === 'touch') { e.preventDefault(); pick(); } });
+    o.onkeydown = e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); (opts[opts.indexOf(o) + 1] || o).focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[opts.indexOf(o) - 1] || o).focus(); }
+    };
   });
   document.addEventListener('click', e => { if (!sel.contains(e.target)) toggle(false); });
   sel.addEventListener('keydown', e => { if (e.key === 'Escape') { toggle(false); btn.focus(); } });
+  sel.addEventListener('focusout', e => { if (!sel.contains(e.relatedTarget)) toggle(false); });
 
   form.onsubmit = async e => {
     e.preventDefault();
@@ -144,7 +161,6 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     async function morph(to) {
       const from = tag.textContent, STEPS = 20, SCRAMBLE = 5;
       const at = [...to].map(() => SCRAMBLE + Math.random() * STEPS * .9);
-      tag.classList.add('glitch');
       for (let s = 0; s < STEPS + SCRAMBLE; s++) {
         tag.textContent = s < SCRAMBLE
           ? [...from].map(c => (c === ' ' || Math.random() < .4) ? c : rnd()).join('')
@@ -152,7 +168,6 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
         await wait(60);
       }
       tag.textContent = to;
-      tag.classList.remove('glitch');
     }
 
     (async () => {
