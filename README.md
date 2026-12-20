@@ -4,7 +4,7 @@ Personal site of **Jakoyka**. Black, white and red. Brutal on purpose.
 
 **Live:** [jakoyka.com](https://jakoyka.com)
 
-![jakoyka.com preview](preview.png)
+![jakoyka.com preview](preview.png?v=2)
 
 ## About
 
